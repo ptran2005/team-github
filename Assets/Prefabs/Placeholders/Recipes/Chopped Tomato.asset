@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 195e36f61d82c555b5bc6275c33a12f1, type: 3}
-  m_Name: Chopped_lettuce
+  m_Name: Chopped Tomato
   m_EditorClassIdentifier: Assembly-CSharp::RecipeData
   food: {fileID: 0}
-  rawModel: {fileID: 8584350210494506817, guid: 2fc5e2f256b4a451cbbc40b2376805a6, type: 3}
+  rawModel: {fileID: 4871564831891565172, guid: 8d418e9b75fe4456f941e179b0b624c3, type: 3}
   cookedModel: {fileID: 0}
   needsCooking: 0
   cookTime: 6

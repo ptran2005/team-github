@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 195e36f61d82c555b5bc6275c33a12f1, type: 3}
-  m_Name: Watermelon_slices
+  m_Name: Sliced Watermelon
   m_EditorClassIdentifier: Assembly-CSharp::RecipeData
   food: {fileID: 11400000, guid: c769e6f3e075b499fbf3726d03f34e5a, type: 2}
   rawModel: {fileID: 1276206284946863872, guid: d2bafd68e591b4fcebe3c111b6fb22ac, type: 3}

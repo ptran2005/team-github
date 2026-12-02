@@ -2,15 +2,15 @@ using UnityEngine;
 using TMPro;
 
 // Chopping board. Put something that needs prep on it, wait, then pick up the cut version.
-// Works like GrillSlot: click with full hands to put down, click with empty hands to pick up.
 public class PrepBoard : StationInteractable
 {
-    [SerializeField] private float foodSize = 0.3f;
-    [SerializeField] private float labelHeight = 0.3f;
+    [SerializeField] private float foodSize = 0.3f;   // the food gets scaled to about this many units across
+    [SerializeField] private float labelHeight = 0.3f; // how far above the board the text floats
 
     private RecipeData recipe;   // the uncut ingredient on the board
     private float timer;
     private bool shownDone;
+    private Vector3 spot;        // the middle of the top of the board, in the world
     private GameObject foodModel;
     private TextMeshPro label;
 
@@ -19,15 +19,26 @@ public class PrepBoard : StationInteractable
 
     private void Reset()
     {
-        // Cook is the closest existing view. Switch to a Prep station once the camera has one.
-        station = Station.Cook;
+        station = Station.Prep;
     }
 
     protected override void Awake()
     {
         base.Awake();
+
+        // Food and label are NOT children of the board, so a squashed board can't squash them too
+        Collider col = GetComponentInChildren<Collider>();
+        Bounds top = col != null ? col.bounds : new Bounds(transform.position, Vector3.zero);
+        spot = new Vector3(top.center.x, top.max.y, top.center.z);
+
         label = CreateLabel();
         label.gameObject.SetActive(false);
+    }
+
+    private void OnDestroy()
+    {
+        if (foodModel != null) Destroy(foodModel);
+        if (label != null) Destroy(label.gameObject);
     }
 
     public override void OnClicked()
@@ -89,14 +100,23 @@ public class PrepBoard : StationInteractable
         if (IsDone && !shownDone)
         {
             shownDone = true;
-            ShowModel(recipe.prepResult);
+            ShowModel(recipe.prepResult); // the chopped version replaces the whole one
         }
 
-        label.text = IsDone
-            ? "Done! Click to pick up"
-            : $"Chopping... {Mathf.FloorToInt(100f * timer / recipe.prepTime)}%";
-        label.color = IsDone ? new Color(0.45f, 1f, 0.45f) : new Color(1f, 0.85f, 0.3f);
+        if (IsDone)
+        {
+            label.text = "Done! Click to pick up";
+            label.color = new Color(0.45f, 1f, 0.45f);
+        }
+        else
+        {
+            int percent = Mathf.FloorToInt(100f * timer / recipe.prepTime);
+            int secondsLeft = Mathf.CeilToInt(recipe.prepTime - timer);
+            label.text = $"Chopping... {percent}% ({secondsLeft}s)";
+            label.color = new Color(1f, 0.85f, 0.3f);
+        }
 
+        // Face the camera so it's readable from the Prep view
         Camera cam = StationCameraController.Instance != null ? StationCameraController.Instance.Camera : Camera.main;
         if (cam != null) label.transform.rotation = cam.transform.rotation;
     }
@@ -106,23 +126,24 @@ public class PrepBoard : StationInteractable
         if (foodModel != null) Destroy(foodModel);
         if (shown == null || shown.rawModel == null) return;
 
-        foodModel = Instantiate(shown.rawModel, transform);
+        foodModel = Instantiate(shown.rawModel);
         foreach (Collider c in foodModel.GetComponentsInChildren<Collider>()) Destroy(c); // the board handles clicks
         FitOnBoard(foodModel);
     }
 
     private void FitOnBoard(GameObject model)
     {
-        model.transform.localPosition = Vector3.zero;
+        model.transform.position = spot;
         Bounds bounds = WorldBounds(model);
         float largest = Mathf.Max(bounds.size.x, bounds.size.y, bounds.size.z);
         if (largest > 0.0001f) model.transform.localScale *= foodSize / largest;
 
+        // Sit it on top of the board instead of halfway inside it
         bounds = WorldBounds(model);
         model.transform.position += new Vector3(
-            transform.position.x - bounds.center.x,
-            transform.position.y - bounds.min.y,
-            transform.position.z - bounds.center.z);
+            spot.x - bounds.center.x,
+            spot.y - bounds.min.y,
+            spot.z - bounds.center.z);
     }
 
     private static Bounds WorldBounds(GameObject model)
@@ -136,9 +157,8 @@ public class PrepBoard : StationInteractable
 
     private TextMeshPro CreateLabel()
     {
-        var obj = new GameObject("Prep Label");
-        obj.transform.SetParent(transform, false);
-        obj.transform.localPosition = Vector3.up * labelHeight;
+        var obj = new GameObject("Prep Label"); // no parent, on purpose
+        obj.transform.position = spot + Vector3.up * labelHeight;
 
         TextMeshPro text = obj.AddComponent<TextMeshPro>();
         text.fontSize = foodSize * 2f;

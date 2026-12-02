@@ -15,4 +15,6 @@ MonoBehaviour:
   customerName: Kiko
   animalType: Monkey
   customerSprite: {fileID: 0}
-  preferredFoods: []
+  preferredFoods:
+  - {fileID: 11400000, guid: a7ccaaea39f354b0696520088313e863, type: 2}
+  - {fileID: 11400000, guid: 50fdb7d854532254ca6d7a5538474622, type: 2}

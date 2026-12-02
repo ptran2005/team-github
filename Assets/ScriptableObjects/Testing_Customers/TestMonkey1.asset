@@ -15,4 +15,6 @@ MonoBehaviour:
   customerName: Mo
   animalType: Monkey
   customerSprite: {fileID: 0}
-  preferredFoods: []
+  preferredFoods:
+  - {fileID: 11400000, guid: 7e5ed1f207d793e4f883287057ef9e5f, type: 2}
+  - {fileID: 11400000, guid: c769e6f3e075b499fbf3726d03f34e5a, type: 2}
