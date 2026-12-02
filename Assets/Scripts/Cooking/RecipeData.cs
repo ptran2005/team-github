@@ -20,6 +20,14 @@ public class RecipeData : ScriptableObject
     [Tooltip("Seconds on the grill until it burns")]
     public float burnTime = 14f;
 
+    [Header("Prep")]
+    [Tooltip("Needs cutting at the prep board before it can be used")]
+    public bool needsPrep = false;
+    [Tooltip("What it turns into after it's cut")]
+    public RecipeData prepResult;
+    [Tooltip("Seconds of chopping")]
+    public float prepTime = 3f;
+
     [Header("Money")]
     public int price = 10;
 

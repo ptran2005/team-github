@@ -19,7 +19,7 @@ public class StationCameraController : MonoBehaviour
     [SerializeField] private StationView[] views;
     [SerializeField] private Station startingStation = Station.Order;
     [SerializeField] private float slideTime = 0.35f;
-    [SerializeField] private bool keyboardShortcuts = true; // 1-4 = views in list order, arrows = prev/next
+    [SerializeField] private bool keyboardShortcuts = true; // 1-5 = views in list order, arrows = prev/next
 
     private StationView targetView;
     private Vector3 fromPosition;
@@ -109,6 +109,7 @@ public class StationCameraController : MonoBehaviour
         else if (keyboard.digit2Key.wasPressedThisFrame) SwitchToIndex(1);
         else if (keyboard.digit3Key.wasPressedThisFrame) SwitchToIndex(2);
         else if (keyboard.digit4Key.wasPressedThisFrame) SwitchToIndex(3);
+        else if (keyboard.digit5Key.wasPressedThisFrame) SwitchToIndex(4);
         else if (keyboard.rightArrowKey.wasPressedThisFrame) Next();
         else if (keyboard.leftArrowKey.wasPressedThisFrame) Previous();
     }
