@@ -22,8 +22,10 @@ public class FridgeItem : StationInteractable
         }
 
         hands.PickUp(recipe, recipe.needsCooking ? CookLevel.Raw : CookLevel.Cooked);
-        CafeHUD.ShowMessage(recipe.needsCooking
-            ? $"Got a {hands.Description}. Take it to the grill!"
-            : $"Got a {hands.Description}. It's ready to serve!");
+
+        string next = recipe.needsCooking ? "Take it to the grill!"
+            : recipe.needsPrep ? "Take it to the prep board!"
+            : "It's ready to serve!";
+        CafeHUD.ShowMessage($"Got a {hands.Description}. {next}");
     }
 }

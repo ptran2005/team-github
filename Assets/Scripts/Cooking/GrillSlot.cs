@@ -45,6 +45,11 @@ public class GrillSlot : StationInteractable
             CafeHUD.ShowMessage("Grab something from the fridge first.");
             return;
         }
+        if (hands.Recipe.needsPrep)
+        {
+            CafeHUD.ShowMessage($"The {hands.Description} needs cutting first.");
+            return;
+        }
         if (!hands.Recipe.needsCooking)
         {
             CafeHUD.ShowMessage($"The {hands.Recipe.DisplayName} doesn't need cooking. Serve it!");
