@@ -45,7 +45,7 @@ public class OrderManager : MonoBehaviour
             foreach (RecipeData recipe in menu)
                 if (recipe != null && Array.IndexOf(preferred, recipe.food) >= 0) favorites.Add(recipe);
 
-        if (favorites.Count > 0) return favorites[UnityEngine.Random.Range(0, favorites.Count)];
+        if (favorites.Count > 0 && UnityEngine.Random.value < 0.7f) return favorites[UnityEngine.Random.Range(0, favorites.Count)];
         return menu[UnityEngine.Random.Range(0, menu.Length)];
     }
 

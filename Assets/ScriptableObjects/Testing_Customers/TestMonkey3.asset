@@ -15,4 +15,5 @@ MonoBehaviour:
   customerName: Bubbles
   animalType: Monkey
   customerSprite: {fileID: 0}
-  preferredFoods: []
+  preferredFoods:
+  - {fileID: 11400000, guid: 15b5761020b2f4d509141a9cd2c73878, type: 2}
