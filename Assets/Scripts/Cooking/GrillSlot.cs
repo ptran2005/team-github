@@ -13,6 +13,7 @@ public class GrillSlot : StationInteractable
     private CookLevel shownLevel;
     private GameObject foodModel;
     private TextMeshPro label;
+    private AudioSource sizzle;
 
     public bool IsEmpty => recipe == null;
     public CookLevel Level => recipe != null ? recipe.LevelAfter(cookTimer) : CookLevel.Raw;
@@ -25,6 +26,7 @@ public class GrillSlot : StationInteractable
     protected override void Awake()
     {
         base.Awake();
+        sizzle = GetComponent<AudioSource>();
         label = CreateLabel();
         label.gameObject.SetActive(false);
     }
@@ -66,6 +68,7 @@ public class GrillSlot : StationInteractable
         hands.Clear();
         ShowFood(Level);
         label.gameObject.SetActive(true);
+        if (sizzle != null) sizzle.Play();
     }
 
     private void PickUp(PlayerHands hands)
@@ -82,6 +85,7 @@ public class GrillSlot : StationInteractable
         cookTimer = 0f;
         if (foodModel != null) Destroy(foodModel);
         label.gameObject.SetActive(false);
+        if (sizzle != null) sizzle.Stop();
     }
 
     private void Update()

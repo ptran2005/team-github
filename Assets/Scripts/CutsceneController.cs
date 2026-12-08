@@ -61,7 +61,7 @@ public class CutsceneController : MonoBehaviour
 
         isLeaving = true;
         videoPlayer.Stop();
-        SceneManager.LoadScene("MainGame");
+        SceneManager.LoadScene("Scratch_Stations");
     }
 
     private void OnDestroy()

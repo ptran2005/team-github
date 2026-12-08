@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: JungleSky
+  m_Shader: {fileID: 4800000, guid: 2f8d28c22e672e14cab3139c843128dc, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _CloudTex:
+        m_Texture: {fileID: 2800000, guid: 7e99d6752e9909e4ea6a18929f8efc32, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MoonTex:
+        m_Texture: {fileID: 2800000, guid: ae7a861e82c53354f9ea442196f1ad27, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _StarTex:
+        m_Texture: {fileID: 2800000, guid: 0ff8af600e328a040a1e98ef62fee993, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SunTex:
+        m_Texture: {fileID: 2800000, guid: 07c9672ef4be20c439521cfeafb3e471, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _TreeTex:
+        m_Texture: {fileID: 2800000, guid: d313e605701278d43b725fd3f40d041f, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Bands: 28
+    - _CloudAlpha: 1
+    - _CloudSpeed: 0.004
+    - _GlowPower: 6
+    - _MoonSize: 0.15
+    - _StarAlpha: 0.3
+    - _SunSize: 0.17
+    - _TreeTiling: 3
+    m_Colors:
+    - _CloudLight: {r: 0.78039217, g: 0.7058824, b: 0.7607843, a: 1}
+    - _CloudShade: {r: 0.6372549, g: 0.49803925, b: 0.5411765, a: 1}
+    - _GlowColor: {r: 1, g: 0.7411765, b: 0.5411765, a: 0.45}
+    - _HorizonColor: {r: 0.8392157, g: 0.57254905, b: 0.41960785, a: 1}
+    - _LowColor: {r: 0.7294118, g: 0.5117647, b: 0.44509804, a: 1}
+    - _MidColor: {r: 0.64117646, g: 0.44117647, b: 0.44117647, a: 1}
+    - _MoonDir: {r: 0.74164855, g: 0.13917302, b: 0.6561922, a: 0}
+    - _StarTiling: {r: 8, g: 3, b: 0, a: 0}
+    - _SunColor: {r: 1, g: 0.8019608, b: 0.5019608, a: 1}
+    - _SunDir: {r: -0.7145085, g: -0.25816157, b: 0.650254, a: 0}
+    - _TreeHaze: {r: 0.8392157, g: 0.57254905, b: 0.41960785, a: 0.11}
+    - _TreeRange: {r: -13.87, g: 1.1, b: -15.22, a: 0}
+    - _TreeTint: {r: 0.56, g: 0.66999996, b: 0.77, a: 1}
+    - _ZenithColor: {r: 0.5627451, g: 0.36078432, b: 0.38235295, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

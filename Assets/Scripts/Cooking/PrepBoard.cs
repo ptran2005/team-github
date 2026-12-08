@@ -13,6 +13,7 @@ public class PrepBoard : StationInteractable
     private Vector3 spot;        // the middle of the top of the board, in the world
     private GameObject foodModel;
     private TextMeshPro label;
+    private AudioSource chop;  
 
     public bool IsEmpty => recipe == null;
     private bool IsDone => recipe != null && timer >= recipe.prepTime;
@@ -33,6 +34,7 @@ public class PrepBoard : StationInteractable
 
         label = CreateLabel();
         label.gameObject.SetActive(false);
+        chop = GetComponent<AudioSource>();
     }
 
     private void OnDestroy()
@@ -69,6 +71,7 @@ public class PrepBoard : StationInteractable
         hands.Clear();
         ShowModel(recipe);
         label.gameObject.SetActive(true);
+        if (chop != null) chop.Play();
     }
 
     private void PickUp(PlayerHands hands)
@@ -101,6 +104,7 @@ public class PrepBoard : StationInteractable
         {
             shownDone = true;
             ShowModel(recipe.prepResult); // the chopped version replaces the whole one
+            if (chop != null) chop.Stop();
         }
 
         if (IsDone)
