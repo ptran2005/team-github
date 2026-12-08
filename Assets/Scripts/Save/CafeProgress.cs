@@ -16,11 +16,22 @@ public class CafeProgress : MonoBehaviour
     public int Slot => SaveSystem.CurrentSlot;
 
     public event Action Changed;
+    private int daycounter;
+    int[] highscores = {
+        PlayerPrefs.GetInt("Highscore0", 1),
+        PlayerPrefs.GetInt("Highscore1", 2),
+        PlayerPrefs.GetInt("Highscore2", 3),
+        PlayerPrefs.GetInt("Highscore3", 4),
+        PlayerPrefs.GetInt("Highscore4", 5)
+    };
+
+    int[] startScores = new int[5]; //Holds the old numbers, no need to put things in it
 
     private void Awake()
     {
         Instance = this;
         if (loadOnStart) Load();
+        startScores = (int[])highscores.Clone(); //Clones the array so we can compare it later
     }
 
     private void OnDestroy()
@@ -58,13 +69,39 @@ public class CafeProgress : MonoBehaviour
         if (autosave) WriteSave(false);
     }
 
+    public void Recordhighscore()
+    {
+        Data.highscoreList = highscores;
+        Changed?.Invoke(); // if it notices a change, it invokes it
+        if (autosave) WriteSave(false); // if autosave is on, it saves it
+    }
+
+
     // For the day/clock system to call when a day ends
     public void NextDay()
     {
         Data.day++;
         Changed?.Invoke();
         if (autosave) WriteSave(false);
+        daycounter = daycounter + 1;
+        for (int i = 0; i < highscores.Length; i++) //Can change the length of the highscore
+        {
+            if(daycounter > startScores[i])
+            {
+                highscores[i] = daycounter; //Sets the new highscore
+                daycounter = startScores[i]; //Sets the old highscore to the new one
+            }
+            else
+            {
+                highscores[i] = startScores[i]; //Keeps the old highscore if the new one is lower
+            }
+            PlayerPrefs.SetInt("Highscore" + i, daycounter); //Saves the new highscore
+        }
+        PlayerPrefs.Save(); //This saves it
     }
+
+
+
 
     [ContextMenu("Save Now")]
     public void Save() => WriteSave(true);
