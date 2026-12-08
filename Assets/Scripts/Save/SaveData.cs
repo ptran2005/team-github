@@ -10,5 +10,6 @@ public class SaveData
     public int money;
     public int customersServed;
     public int customersLost;
-    public string lastSaved; // local time, for showing on a save slot button
+    public string lastSaved; // local time, for showing on a save slot button 
+    public int[] highscoreList; // Added highscore field to track the player's high score
 }
